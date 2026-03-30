@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit User</title>
+    <style>
+        body { font-family: Arial, sans-serif; 
+          background: #f4f6f9; 
+          margin: 0; 
+          display: flex; 
+          justify-content: center; 
+          align-items: center; 
+          min-height: 100vh; }
+
+        .card { background: white; 
+          padding: 30px; 
+          border-radius: 10px; 
+          width: 380px; 
+          box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+        label { display: block; 
+          font-weight: bold; 
+          margin-bottom: 5px; 
+          font-size: 13px; 
+          color: #555; }
+
+        input { width: 100%; 
+          padding: 10px; 
+          margin-bottom: 15px; 
+          border: 1px solid #ccc;
+          border-radius: 5px; 
+          box-sizing: border-box; }
+
+        .btn { width: 100%; 
+          padding: 12px; 
+          border: none; 
+          border-radius: 6px; 
+          color: white; 
+          font-weight: bold;
+          cursor: pointer; 
+          text-transform: uppercase; }
+
+        .save { background: #2ecc71; 
+          margin-bottom: 10px; }
+        .cancel { background: #95a5a6; 
+          text-decoration: none; 
+          display: block; 
+          text-align: center; 
+          padding: 12px; 
+          font-size: 13px; 
+          border-radius: 6px; 
+          color: white; }
+
+        .readonly { background: #eee; 
+          color: #777; 
+          cursor: not-allowed; }
+          
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 style="text-align:center;">Edit Profile Info</h2>
+        <form action="/edit/{{ username }}" method="POST">
+            <label>Full Name</label>
+            <input type="text" name="full_name" value="{{ user[2] }}" required>
+
+            <label>Address</label>
+            <input type="text" name="address" value="{{ user[4] }}" required>
+
+            <label>Age</label>
+            <input type="number" name="age" value="{{ user[3] }}" {% if not is_admin %}class="readonly" readonly{% endif %}>
+
+            <label>Balance (₱)</label>
+            <input type="number" name="balance" value="{{ user[1] }}" {% if not is_admin %}class="readonly" readonly{% endif %}>
+
+            <label>Password</label>
+            <input type="text" name="password" value="{{ user[0] }}" required>
+
+            <button type="submit" class="save">Save Changes</button>
+            <a href="{{ url_for('admin_dashboard') if is_admin else url_for('dashboard') }}" class="cancel">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

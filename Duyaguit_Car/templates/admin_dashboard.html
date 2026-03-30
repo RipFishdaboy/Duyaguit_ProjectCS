@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; 
+            background: #f4f6f9; 
+            margin: 0; }
+
+        header { background: #e74c3c; 
+            color: white; 
+            padding: 20px; 
+            text-align: center; }
+
+        .container { width: 90%; 
+            margin: 30px auto; }
+            
+        table { width: 100%;
+            border-collapse: collapse;
+            background: white; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+        th, td { padding: 15px; 
+            text-align: left; 
+            border-bottom: 1px solid #eee; }
+
+        th { background: #c0392b; 
+            color: white; }
+
+        .btn-sm { padding: 6px 12px; 
+            border-radius: 4px; 
+            text-decoration: none; 
+            color: white; 
+            font-size: 12px; 
+            font-weight: bold; 
+            border: none; 
+            cursor: pointer; }
+            
+        .edit { background: #3498db; }
+        .del { background: #e74c3c; }
+    </style>
+</head>
+<body>
+    <header><h1>System Administration</h1></header>
+    <div class="container">
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Name</th>
+                <th>Balance</th>
+                <th>Car</th>
+                <th>Actions</th>
+            </tr>
+            {% for uname, udata in users.items() %}
+            <tr>
+                <td>{{ uname }}</td>
+                <td>{{ udata[2] }}</td>
+                <td>₱{{ udata[1] }}</td>
+                <td>{{ udata[5] if udata[5] else "None" }}</td>
+                <td>
+                    <a href="/edit/{{ uname }}" class="btn-sm edit">Edit</a>
+                    <form action="/terminate" method="POST" style="display:inline;">
+                        <input type="hidden" name="username" value="{{ uname }}">
+                        <button type="submit" class="btn-sm del" onclick="return confirm('Delete user?')">Terminate</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <p style="text-align:center;"><a href="/logout" style="color:#e74c3c;">Logout Admin</a></p>
+    </div>
+</body>
+</html>

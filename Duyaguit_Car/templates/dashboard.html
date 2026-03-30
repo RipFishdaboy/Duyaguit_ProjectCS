@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; 
+            background: #f4f6f9; 
+            margin: 0; }
+
+        header { background: #3498db; 
+            color: white; 
+            padding: 20px; 
+            text-align: center; }
+
+        .container { width: 400px;
+            margin: 30px auto; }
+
+        .card { background: white; 
+            padding: 25px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            margin-bottom: 20px; }
+
+        h2 { margin-top: 0; 
+            color: #2c3e50; }
+
+        .btn { display: block; 
+            width: 100%; 
+            padding: 12px; 
+            border: none; 
+            border-radius: 6px; 
+            color: white; 
+            font-weight: bold; 
+            cursor: pointer; 
+            text-decoration: none; 
+            text-align: center; 
+            margin-bottom: 10px; 
+            box-sizing: border-box; }
+
+        .reserve { background: #2ecc71; }
+        .edit { background: #34495e; }
+        .logout { background: #e74c3c; }
+        select { width: 100%; 
+            padding: 10px; 
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            border: 1px solid #ccc; }
+
+        .alert { color: #27ae60; 
+            font-weight: bold; 
+            text-align: center; 
+            font-size: 13px; }
+            
+    </style>
+</head>
+<body>
+    <header><h1>Welcome, {{ user[2] }}</h1></header>
+    <div class="container">
+        {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<p class="alert">{{ m }}</p>{% endfor %}{% endif %}{% endwith %}
+        
+        <div class="card">
+            <h2>Account Details</h2>
+            <p><strong>Balance:</strong> ₱{{ user[1] }}</p>
+            <p><strong>Reserved:</strong> {{ user[5] if user[5] else "None" }}</p>
+            <a href="/edit/{{ username }}" class="btn edit">Update Profile Info</a>
+        </div>
+
+        <div class="card">
+            <h2>Car Reservation</h2>
+            <form action="/reserve" method="POST">
+                <select name="car" required>
+                    <option value="Sedan">Sedan - ₱500/day</option>
+                    <option value="SUV">SUV - ₱800/day</option>
+                    <option value="Sports Car">Sports Car - ₱1500/day</option>
+                </select>
+                <button type="submit" class="btn reserve">Confirm Reservation</button>
+            </form>
+            {% if user[5] %}
+            <form action="/cancel_reservation" method="POST">
+                <button type="submit" class="btn logout" style="background:#95a5a6;">Cancel Current</button>
+            </form>
+            {% endif %}
+        </div>
+
+        <a href="/logout" class="btn logout">Logout</a>
+    </div>
+</body>
+</html>
